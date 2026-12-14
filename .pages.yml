@@ -1,0 +1,770 @@
+---
+media:
+  input: public/img
+  output: "/img"
+content:
+- name: metadata
+  label: Setup
+  type: file
+  path: _data/metadata.yaml
+  fields:
+  - name: title
+    label: Title
+    type: string
+  - name: description
+    label: Description
+    type: text
+  - name: image
+    label: Image
+    type: image
+  - name: language
+    label: Language
+    type: string
+  - name: id_google_analytics
+    label: Google Analytics ID
+    type: string
+  - name: locale
+    label: Locale
+    type: string
+  - name: favicon
+    label: Favicon
+    type: image
+  - name: url
+    label: URL
+    type: string
+  - name: metasocial
+    label: Meta Social
+    type: object
+    list: true
+    fields:
+    - name: facebook
+      label: Facebook
+      type: string
+    - name: twitteruser
+      label: Twitter User
+      type: string
+    - name: twitter
+      label: Twitter
+      type: string
+  - name: navbar
+    label: Navbar
+    type: object
+    fields:
+    - name: title
+      label: Title
+      type: string
+    - name: logo
+      label: Logo
+      type: image
+    - name: list
+      label: Menu
+      type: object
+      list: true
+      fields:
+      - name: nav
+        label: Nav
+        type: string
+      - name: url
+        label: URL
+        type: string
+    - name: button
+      label: Button
+      type: object
+      fields:
+      - name: title
+        label: Title
+        type: string
+      - name: url
+        label: URL
+        type: string
+  - name: widget
+    label: Widget
+    type: object
+    fields:
+    - name: group_products
+      label: Group Products
+      type: string
+    - name: individual_products
+      label: Individual Products
+      type: string
+    - name: button
+      label: Button
+      type: object
+      fields:
+      - name: product
+        label: Product
+        type: string
+      - name: blog
+        label: Details
+        type: string
+      - name: gallery
+        label: Gallery
+        type: string
+  - name: contact
+    label: Contact
+    type: object
+    fields:
+    - name: title
+      label: Title
+      type: string
+    - name: text
+      label: Text
+      type: text
+    - name: location
+      label: Location
+      type: object
+      fields:
+      - name: title
+        label: Title
+        type: string
+      - name: info
+        label: Info
+        type: object
+        list: true
+        fields:
+        - name: text
+          label: Text
+          type: string
+    - name: phone
+      label: Phone
+      type: object
+      fields:
+      - name: title
+        label: Title
+        type: string
+      - name: info
+        label: Info
+        type: object
+        list: true
+        fields:
+        - name: text
+          label: Text
+          type: string
+        - name: url
+          label: URL
+          type: string
+    - name: email
+      label: Email
+      type: object
+      fields:
+      - name: title
+        label: Title
+        type: string
+      - name: info
+        label: Info
+        type: object
+        list: true
+        fields:
+        - name: text
+          label: Text
+          type: string
+        - name: url
+          label: URL
+          type: string
+    - name: form
+      label: Form
+      type: object
+      fields:
+      - name: formspree
+        label: Formspree
+        type: string
+      - name: button
+        label: Button
+        type: string
+  - name: footer
+    label: Footer
+    type: object
+    fields:
+    - name: logo
+      label: Logo
+      type: image
+    - name: intro
+      label: Intro
+      type: object
+      fields:
+      - name: text
+        label: Text
+        type: string
+      - name: text1
+        label: Text 1
+        type: string
+      - name: text2
+        label: Text 2
+        type: string
+      - name: text2_url
+        label: Text 2 URL
+        type: string
+    - name: social
+      label: Social
+      type: object
+      list: true
+      fields:
+      - name: title
+        label: Title
+        type: string
+      - name: icon
+        label: Icon
+        type: string
+      - name: url
+        label: URL
+        type: string
+  - name: author
+    label: Author
+    type: object
+    fields:
+    - name: name
+      label: Name
+      type: string
+    - name: image
+      label: Image
+      type: image
+    - name: about
+      label: About
+      type: string
+    - name: email
+      label: Email
+      type: string
+    - name: url
+      label: URL
+      type: string
+- name: index
+  label: Homepage Content
+  type: file
+  path: content/index.md
+  fields:
+  - name: title
+    label: Title
+    type: string
+  - name: description
+    label: Description
+    type: text
+  - name: image
+    label: Image
+    type: image
+  - name: hero
+    label: Hero
+    type: object
+    fields:
+    - name: title
+      label: Title
+      type: string
+    - name: description
+      label: Description
+      type: text
+    - name: credit
+      label: Credit
+      type: string
+    - name: image
+      label: Image
+      type: image
+    - name: button
+      label: Button
+      type: object
+      list: true
+      fields:
+      - name: text
+        label: Text
+        type: string
+      - name: url
+        label: URL
+        type: string
+  - name: about
+    label: About
+    type: object
+    fields:
+    - name: title
+      label: Title
+      type: string
+    - name: text
+      label: Text
+      type: text
+  - name: gallery
+    label: Gallery
+    type: object
+    fields:
+    - name: title
+      label: Title
+      type: string
+    - name: image1
+      label: Image 1
+      type: image
+    - name: image2
+      label: Image 2
+      type: image
+    - name: image3
+      label: Image 3
+      type: image
+    - name: intro
+      label: Intro
+      type: text
+    - name: button
+      label: Button
+      type: object
+      fields:
+      - name: text
+        label: Text
+        type: string
+      - name: url
+        label: URL
+        type: string
+  - name: donate
+    label: Donate
+    type: object
+    fields:
+    - name: text
+      label: Text
+      type: string
+    - name: image
+      label: Image
+      type: image
+  - name: blog
+    label: Details
+    type: object
+    fields:
+    - name: title
+      label: Title
+      type: string
+    - name: image
+      label: Image
+      type: image
+    - name: button
+      label: Button
+      type: object
+      fields:
+      - name: text
+        label: Text
+        type: string
+      - name: url
+        label: URL
+        type: string
+- name: blog
+  label: Details Page Setup
+  type: file
+  path: content/details.md
+  fields:
+  - name: title
+    label: Title
+    type: string
+  - name: description
+    label: Description
+    type: text
+  - name: image
+    label: Image
+    type: image
+  - name: pagination
+    label: Pagination
+    type: object
+    fields:
+    - name: size
+      label: Size
+      type: number
+    - name: reverse
+      label: Reverse
+      type: boolean
+- name: details
+  label: Details Posts
+  type: collection
+  path: content/details
+  fields:
+  - name: title
+    label: Title
+    type: string
+  - name: draft
+    label: Save as Draft
+    type: boolean
+    default: false
+  - name: description
+    label: Description
+    type: text
+  - name: image
+    label: Image
+    type: image
+  - name: date
+    label: Date
+    type: date
+    options:
+      time: true
+  - name: tags
+    label: Tags
+    type: string
+  - name: show_date
+    label: Show Date
+    type: boolean
+    default: true
+  - name: show_article
+    label: Show Article
+    type: boolean
+    default: true
+  - name: show_product
+    label: Show Product
+    type: boolean
+    default: true
+  - name: body
+    label: Body
+    type: rich-text
+  filename: "{primary}.md"
+- name: gallery
+  label: Gallery Page Config
+  type: file
+  path: content/gallery.md
+  fields:
+  - name: title
+    label: Title
+    type: string
+  - name: description
+    label: Description
+    type: text
+  - name: image
+    label: Image
+    type: image
+  - name: pagination
+    label: Pagination
+    type: object
+    fields:
+    - name: size
+      label: Size
+      type: number
+    - name: reverse
+      label: Reverse
+      type: boolean
+- name: galleries
+  label: Galleries
+  type: collection
+  path: content/gallery
+  fields:
+  - name: title
+    label: Title
+    type: string
+  - name: draft
+    label: Save as Draft
+    type: boolean
+    default: false
+  - name: description
+    label: Description
+    type: text
+  - name: date
+    label: Date
+    type: date
+    options:
+      time: true
+  - name: image
+    label: Image
+    type: image
+  filename: "{primary}.md"
+- name: group_products
+  label: Group Products Page Configuration
+  type: file
+  path: content/group_products.md
+  fields:
+  - name: title
+    label: Title
+    type: string
+  - name: description
+    label: Description
+    type: text
+  - name: image
+    label: Image
+    type: image
+  - name: pagination
+    label: Pagination
+    type: object
+    fields:
+    - name: size
+      label: Size
+      type: number
+    - name: reverse
+      label: Reverse
+      type: boolean
+- name: groupproduct
+  label: Group Products Post
+  type: collection
+  path: content/product/group
+  fields:
+  - name: title
+    label: Title
+    type: string
+  - name: draft
+    label: Save as Draft
+    type: boolean
+    default: false
+  - name: description
+    label: Description
+    type: text
+  - name: date
+    label: Date
+    type: date
+    options:
+      time: true
+  - name: image
+    label: Image
+    type: image
+  - name: show_date
+    label: Show Date
+    type: boolean
+    default: false
+  - name: show_article
+    label: Show Article
+    type: boolean
+    default: true
+  - name: show_product
+    label: Show Product
+    type: boolean
+    default: true
+  - name: body
+    label: Body
+    type: rich-text
+  filename: "{primary}.md"
+- name: individual_products
+  label: Individual Products Page Configuration
+  type: file
+  path: content/individual_products.md
+  fields:
+  - name: title
+    label: Title
+    type: string
+  - name: description
+    label: Description
+    type: text
+  - name: image
+    label: Image
+    type: image
+  - name: pagination
+    label: Pagination
+    type: object
+    fields:
+    - name: size
+      label: Size
+      type: number
+    - name: reverse
+      label: Reverse
+      type: boolean
+- name: individualproduct
+  label: Individual Products Post
+  type: collection
+  path: content/product/individual
+  fields:
+  - name: title
+    label: Title
+    type: string
+  - name: draft
+    label: Save as Draft
+    type: boolean
+    default: false
+  - name: description
+    label: Description
+    type: text
+  - name: date
+    label: Date
+    type: date
+    options:
+      time: true
+  - name: image
+    label: Image
+    type: image
+  - name: show_date
+    label: Show Date
+    type: boolean
+    default: false
+  - name: show_article
+    label: Show Article
+    type: boolean
+    default: true
+  - name: show_product
+    label: Show Product
+    type: boolean
+    default: true
+  - name: body
+    label: Body
+    type: rich-text
+  filename: "{primary}.md"
+- name: order
+  label: Bulk Order Page
+  type: file
+  path: content/order.md
+  fields:
+  - name: title
+    label: Title
+    type: string
+  - name: description
+    label: Description
+    type: text
+  - name: image
+    label: Image
+    type: image
+  - name: how_to
+    label: How To
+    type: object
+    fields:
+    - name: title
+      label: Title
+      type: string
+    - name: info
+      label: Info
+      type: object
+      list: true
+      fields:
+      - name: text
+        label: Text
+        type: string
+      - name: icon
+        label: Icon
+        type: string
+    - name: help
+      label: Help
+      type: object
+      fields:
+      - name: title
+        label: Title
+        type: string
+      - name: icon
+        label: Icon
+        type: string
+      - name: info
+        label: Info
+        type: object
+        list: true
+        fields:
+        - name: title
+          label: Title
+          type: string
+        - name: text
+          label: Text
+          type: string
+        - name: url
+          label: URL
+          type: string
+  - name: information
+    label: Information
+    type: object
+    fields:
+    - name: title
+      label: Title
+      type: string
+    - name: icon
+      label: Icon
+      type: string
+  - name: form
+    label: Form
+    type: object
+    fields:
+    - name: group_order_title
+      label: Group Order Title
+      type: string
+    - name: individual_order_title
+      label: Individual Order Title
+      type: string
+    - name: info
+      label: Info
+      type: object
+      list: true
+      fields:
+      - name: name
+        label: Name
+        type: string
+      - name: placeholder
+        label: Placeholder
+        type: string
+      - name: type
+        label: Type
+        type: string
+      - name: required
+        label: Required
+        type: boolean
+    - name: message
+      label: Message
+      type: object
+      fields:
+      - name: name
+        label: Name
+        type: string
+      - name: placeholder
+        label: Placeholder
+        type: string
+      - name: required
+        label: Required
+        type: boolean
+    - name: file
+      label: File
+      type: object
+      fields:
+      - name: name
+        label: Name
+        type: string
+      - name: info
+        label: Info
+        type: string
+      - name: placeholder
+        label: Placeholder
+        type: string
+    - name: products
+      label: Products
+      type: object
+      fields:
+      - name: title
+        label: Title
+        type: string
+      - name: items
+        label: Items
+        type: object
+        list: true
+        fields:
+        - name: info
+          label: Info
+          type: string
+    - name: tips
+      label: Tips
+      type: string
+    - name: button
+      label: Button
+      type: string
+  - name: faq
+    label: FAQ
+    type: object
+    fields:
+    - name: title
+      label: Title
+      type: string
+    - name: info
+      label: Info
+      type: object
+      list: true
+      fields:
+      - name: faq_id
+        label: FAQ ID
+        type: string
+      - name: q
+        label: Question
+        type: string
+      - name: a
+        label: Answer
+        type: text
+  - name: button
+    label: Button
+    type: object
+    fields:
+    - name: home
+      label: Home
+      type: object
+      fields:
+      - name: title
+        label: Title
+        type: string
+      - name: icon
+        label: Icon
+        type: string
+      - name: url
+        label: URL
+        type: string
+    - name: gallery
+      label: Gallery
+      type: object
+      fields:
+      - name: title
+        label: Title
+        type: string
+      - name: icon
+        label: Icon
+        type: string
+      - name: url
+        label: URL
+        type: string
