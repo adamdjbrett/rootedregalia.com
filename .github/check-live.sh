@@ -3,12 +3,19 @@ set -euo pipefail
 
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
-site=https://www.rootedregalia.com
+site=https://rootedregalia.com
 
+# Cloudflare sometimes answers 403 to GitHub's runners. When it does, ask xmit
+# for the same URL directly, so the deploy is still checked.
 check_url() {
   local url=$1 expected=$2 actual status
-  if actual=$(curl -sS --connect-timeout 5 --max-time 10 -o "$work/body" \
+  if actual=$(curl -sS -D "$work/headers" --connect-timeout 5 --max-time 10 -o "$work/body" \
     -w '%{http_code} %{redirect_url}' "$url"); then
+    if [[ "$actual" == '403 ' && "${GITHUB_ACTIONS:-}" == true ]] && grep -iq '^cf-ray:' "$work/headers"; then
+      echo "::warning::Cloudflare returned 403 for $url on this runner. Checking xmit directly."
+      actual=$(curl -sS --connect-to "::${XMIT_TEAM:-268}.xmit.co:" --connect-timeout 5 --max-time 10 \
+        -o "$work/body" -w '%{http_code} %{redirect_url}' "$url") || return 1
+    fi
     if [[ "$actual" != "$expected" ]]; then
       echo "$url returned $actual (expected $expected)"
       return 1
@@ -24,7 +31,7 @@ check_url() {
 }
 
 verify() {
-  check_url 'https://rootedregalia.com/about/?check=deploy' "301 $site/about/?check=deploy" || return 1
+  check_url 'https://www.rootedregalia.com/gallery/' "301 $site/gallery/" || return 1
   check_url "$site/admin" '301 https://app.pagescms.org/github/adamdjbrett/rootedregalia.com/main' || return 1
   check_url "$site/admin/" '301 https://app.pagescms.org/github/adamdjbrett/rootedregalia.com/main' || return 1
   check_url "$site/" '200 ' || return 1

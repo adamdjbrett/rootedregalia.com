@@ -4,6 +4,6 @@
 
 ![mockup](shoot.png)
 
-Official site for [https://www.rootedregalia.com](https://www.rootedregalia.com)
+Official site for [https://rootedregalia.com](https://rootedregalia.com)
 
 Thanks to [xmit.co](https://xmit.co) for hosting.
